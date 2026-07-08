@@ -1,0 +1,46 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+model Selecao {
+  id          Int    @id @default(autoincrement())
+  nome        String @unique
+  continente  String
+  grupo       String
+
+  bandeira    String?
+
+  jogos       Int @default(0)
+  vitorias    Int @default(0)
+  empates     Int @default(0)
+  derrotas    Int @default(0)
+
+  golsPro     Int @default(0)
+  golsContra  Int @default(0)
+
+  ranking Int?
+
+  pontos      Int @default(0)
+
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+}
+
+model Partida {
+  id          Int      @id @default(autoincrement())
+
+  timeA       String
+  timeB       String
+
+  golsA       Int
+  golsB       Int
+
+  rodada      String
+
+  createdAt   DateTime @default(now())
+}

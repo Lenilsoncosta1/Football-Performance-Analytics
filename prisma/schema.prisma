@@ -1,0 +1,52 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+model Selecao {
+  id         Int       @id @default(autoincrement())
+  nome       String
+  grupo      String
+  bandeira   String
+  jogos      Int
+  vitorias   Int
+  empates    Int
+  derrotas   Int
+  golsPro    Int
+  golsContra Int
+  jogadores  Jogador[]
+  partidasCasa Partida[] @relation("Casa")
+partidasFora Partida[] @relation("Fora")
+}
+
+model Jogador {
+  id           Int     @id @default(autoincrement())
+  nome         String
+  gols         Int
+  assistencias Int
+  selecaoId    Int
+  selecao      Selecao @relation(fields: [selecaoId], references: [id])
+}
+
+model Partida {
+  id              Int      @id @default(autoincrement())
+  timeA      String
+  timeB      String
+  golsA      Int
+  golsB      Int
+
+  selecaoCasaId   Int
+  selecaoForaId   Int
+
+  golsCasa        Int
+  golsFora        Int
+
+  dataJogo        DateTime @default(now())
+
+  selecaoCasa     Selecao  @relation("Casa", fields: [selecaoCasaId], references: [id])
+  selecaoFora     Selecao  @relation("Fora", fields: [selecaoForaId], references: [id])
+}
